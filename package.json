@@ -1,0 +1,11 @@
+{
+  "name": "phishguard-ann",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TA-11 Machine Learning: deteksi situs phishing dengan ANN (inferensi di browser, deploy statis di Vercel)",
+  "scripts": {
+    "dev": "npx serve web",
+    "build:data": "node web/js/build-data.js",
+    "test": "node web/js/test-model.js"
+  }
+}

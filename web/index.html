@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhishGuard | Deteksi Situs Phishing dengan ANN</title>
+<meta name="description" content="Deteksi situs web phishing menggunakan Artificial Neural Network (ANN). Tugas Akhir 11 Machine Learning, UNIBBA.">
+<meta name="theme-color" content="#07030f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="orb-stage" aria-hidden="true">
+  <div class="orb orb-main"><i class="rim"></i></div>
+  <div class="orb orb-mini orb-a"></div>
+  <div class="orb orb-mini orb-b"></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="logo" href="#hero" aria-label="PhishGuard">PG</a>
+  <nav class="topnav">
+    <a href="#overview">Ikhtisar</a>
+    <a href="#architecture">Arsitektur</a>
+    <a href="#performance">Performa</a>
+    <a href="#pipeline">Alur</a>
+    <a class="btn-outline" href="#analyze">Coba Deteksi</a>
+  </nav>
+  <a class="btn-outline mobile-cta" href="#analyze">Deteksi</a>
+</header>
+
+<aside class="rail" aria-label="Navigasi seksi"></aside>
+
+<main id="main">
+  <!-- 1 HERO -->
+  <section id="hero" data-label="Beranda" data-orb="62,50,1.05,0">
+    <div class="wrap hero-wrap">
+      <p class="eyebrow reveal">TA-11 &middot; Machine Learning &middot; ANN</p>
+      <h1 class="display reveal"><span>PHISHING</span><span>DETECTOR</span></h1>
+      <div class="hero-foot reveal">
+        <a class="more" href="#analyze"><i></i>Coba deteksi <b>&rarr;</b></a>
+        <p class="lead small">Jaringan saraf tiruan yang membaca 30 sinyal dari sebuah situs web dan menilai apakah situs itu sah atau phishing, langsung di browser kamu.</p>
+      </div>
+    </div>
+    <div class="scroll-hint">scroll</div>
+  </section>
+
+  <!-- 2 OVERVIEW -->
+  <section id="overview" data-label="Ikhtisar" data-orb="80,40,0.55,20">
+    <div class="wrap grid-overview">
+      <div class="ov-left">
+        <p class="eyebrow reveal">Studi kasus</p>
+        <h2 class="h2 reveal">KEAMANAN<br>SIBER &amp; ML</h2>
+        <p class="lead reveal">Phishing meniru situs resmi untuk mencuri data. Proyek ini melatih ANN dengan dataset <em>Phishing Website Detector</em> dari Kaggle untuk mengenali pola-pola yang membedakan situs palsu dari situs sah.</p>
+        <a class="more reveal" href="#architecture"><i></i>Lihat arsitektur <b>&rarr;</b></a>
+      </div>
+      <div class="ov-cards">
+        <article class="glass card reveal"><span class="num">1</span><h3>Data</h3><p><b data-fill="rows_clean">5.849</b> baris bersih dari <b data-fill="rows_raw">11.054</b>. Duplikat dibuang agar tidak ada kebocoran data.</p></article>
+        <article class="glass card reveal"><span class="num">2</span><h3>Fitur</h3><p><b data-fill="n_raw_features">30</b> fitur mentah menjadi <b data-fill="n_model_features">46</b> kolom setelah One-Hot Encoding dan StandardScaler.</p></article>
+        <article class="glass card reveal"><span class="num">3</span><h3>Hasil</h3><p>Akurasi test <b data-fill="accuracy_pct">95%</b> dengan baseline <b data-fill="baseline_pct">52%</b>. Kelas seimbang.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 STATEMENT -->
+  <section id="statement" data-label="Masalah" data-orb="50,50,1.6,-10" class="center">
+    <div class="wrap">
+      <h2 class="statement reveal">SATU URL TERLIHAT POLOS.<br>TIGA PULUH SINYAL BISA MEMBONGKARNYA.</h2>
+      <a class="more mid reveal" href="#analyze"><i></i>Uji sendiri <b>&rarr;</b></a>
+    </div>
+  </section>
+
+  <!-- 4 ARCHITECTURE -->
+  <section id="architecture" data-label="Arsitektur" data-orb="64,52,1.05,10">
+    <div class="wrap grid-arch">
+      <div>
+        <p class="eyebrow reveal">Solusi</p>
+        <h2 class="h2 reveal">ARSITEKTUR<br>JARINGAN</h2>
+        <ul class="spec reveal">
+          <li><b>Input</b><span>46 fitur</span></li>
+          <li><b>Hidden 1</b><span>Dense 64 &middot; ReLU &middot; BatchNorm &middot; Dropout 0,3</span></li>
+          <li><b>Hidden 2</b><span>Dense 32 &middot; ReLU &middot; BatchNorm &middot; Dropout 0,3</span></li>
+          <li><b>Hidden 3</b><span>Dense 16 &middot; ReLU &middot; Dropout 0,2</span></li>
+          <li><b>Output</b><span>Dense 1 &middot; Sigmoid</span></li>
+          <li><b>Training</b><span>Adam &middot; binary crossentropy &middot; EarlyStopping</span></li>
+        </ul>
+      </div>
+      <div class="net-wrap reveal"><svg id="net" viewBox="0 0 640 420" role="img" aria-label="Diagram arsitektur jaringan"></svg></div>
+    </div>
+  </section>
+
+  <!-- 5 ANALYZE -->
+  <section id="analyze" data-label="Deteksi" data-orb="88,28,0.5,-20" class="tall">
+    <div class="wrap">
+      <p class="eyebrow reveal">Interaktif</p>
+      <h2 class="h2 reveal">ANALISIS SITUS</h2>
+      <p class="lead reveal narrow">Atur 30 sinyal di bawah. Nilainya mengikuti kode dataset: <b>1</b>, <b>0</b>, atau <b>-1</b>. Secara umum 1 berarti ciri normal dan -1 ciri mencurigakan, tetapi arah pengaruh yang sebenarnya dipelajari model dari data. Model berjalan di browser dan tidak mengirim data ke server.</p>
+      <div class="analyzer">
+        <div class="glass panel form-panel reveal">
+          <div class="presets">
+            <button data-preset="legit" type="button">Contoh situs sah</button>
+            <button data-preset="phish" type="button">Contoh phishing</button>
+            <button data-preset="random" type="button">Acak</button>
+            <button data-preset="allok" type="button">Semua bernilai 1</button>
+          </div>
+          <div id="fields" class="fields"></div>
+        </div>
+        <div class="glass panel result-panel reveal" id="result">
+          <div class="gauge"><svg viewBox="0 0 200 200"><circle class="g-bg" cx="100" cy="100" r="82"/><circle class="g-fg" id="gArc" cx="100" cy="100" r="82"/></svg>
+            <div class="g-text"><span id="gPct">0%</span><small>risiko phishing</small></div></div>
+          <h3 id="verdict" class="verdict">&nbsp;</h3>
+          <p id="verdictSub" class="muted"></p>
+          <div class="factors"><h4>Sinyal paling berpengaruh (turun jika diubah)</h4><ul id="factors"></ul></div>
+          <p class="foot-note">Prediksi memakai model ANN hasil training. Ini alat edukasi untuk tugas kuliah dan bukan pengganti perangkat keamanan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 PERFORMANCE -->
+  <section id="performance" data-label="Performa" data-orb="76,58,1.0,15">
+    <div class="wrap grid-perf">
+      <div>
+        <p class="eyebrow reveal">Evaluasi</p>
+        <h2 class="h2 reveal">PERFORMA<br>MODEL</h2>
+        <p class="lead reveal">Dievaluasi pada data test yang tidak pernah dilihat model (<b data-fill="n_test">1.170</b> sampel). Klik tab untuk berpindah tampilan.</p>
+        <a class="more reveal" href="#pipeline"><i></i>Lihat alur kerja <b>&rarr;</b></a>
+      </div>
+      <div class="glass panel perf-panel reveal">
+        <div class="tabs" role="tablist">
+          <button class="on" data-tab="0" role="tab">Metrik</button>
+          <button data-tab="1" role="tab">Confusion matrix</button>
+          <button data-tab="2" role="tab">Kurva training</button>
+          <span class="pager"><b id="pgCur">01</b><i></i>03</span>
+        </div>
+        <div class="tabview on" id="tab0"></div>
+        <div class="tabview" id="tab1"></div>
+        <div class="tabview" id="tab2"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 PIPELINE -->
+  <section id="pipeline" data-label="Alur" data-orb="50,92,1.9,-5" class="center">
+    <div class="wrap wide">
+      <h2 class="h2 reveal">ALUR KERJA</h2>
+      <div class="road reveal">
+        <svg id="roadSvg" viewBox="0 0 1000 260" preserveAspectRatio="none" aria-hidden="true"><path id="roadPath" d="M20 200 C 250 230, 420 60, 640 110 S 900 160, 985 40"/></svg>
+        <ol id="roadNodes"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 CONTACT -->
+  <section id="contact" data-label="Kontak" data-orb="72,52,1.0,25">
+    <canvas id="ring" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h2 class="h2 reveal">KONTAK</h2>
+      <ul class="contact reveal">
+        <li><i></i><span><b>Rizki Hasan Fauzi</b> &middot; NIM 301240071</span></li>
+        <li><i></i><span>Teknik Informatika, Universitas Bale Bandung &middot; Kelas 5B</span></li>
+        <li><i></i><a href="https://github.com/rizkihsn" target="_blank" rel="noopener">GitHub: rizkihsn</a></li>
+        <li><i></i><a href="https://www.kaggle.com/datasets/eswarchandt/phishing-website-detector" target="_blank" rel="noopener">Dataset: Phishing Website Detector (Kaggle)</a></li>
+        <li><i></i><a href="https://archive.ics.uci.edu/dataset/327/phishing" target="_blank" rel="noopener">Sumber asli: UCI Phishing Websites</a></li>
+      </ul>
+      <p class="foot-note reveal">TA-11 Machine Learning &middot; Dosen: Mohammad Bayu Anggara &middot; ANN dengan Keras, inferensi dengan JavaScript.</p>
+    </div>
+  </section>
+</main>
+
+<script src="js/model-data.js"></script>
+<script src="js/model.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
