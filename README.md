@@ -1,4 +1,4 @@
-# TA-11: Deteksi Situs Phishing dengan ANN
+# TA-09: Deteksi Situs Phishing dengan ANN
 
 Tugas Akhir 11 Machine Learning (ANN, individu) oleh Rizki Hasan Fauzi, NIM 301240071, Teknik Informatika UNIBBA, kelas 5B.
 
